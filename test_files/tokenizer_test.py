@@ -24,3 +24,26 @@ try:
     tokenize('<html><body><p title="Hello></p></body></html>')
 except ValueError as error:
     print(error)
+
+print("\nGreater than sign inside quoted attribute:")
+html_with_greater_than = '<p title="3 > 2">Hello</p>'
+
+for token in tokenize(html_with_greater_than):
+    print(token)
+
+
+print("\nMultiline comment:")
+html_with_comment = """<!--
+This is a comment
+-->
+<p>Hello</p>"""
+
+for token in tokenize(html_with_comment):
+    print(token)
+
+
+print("\nUnfinished comment:")
+try:
+    tokenize("<!-- This comment is not closed")
+except ValueError as error:
+    print(error)

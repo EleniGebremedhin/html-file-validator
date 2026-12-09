@@ -74,3 +74,18 @@ try:
     tokenize("<p")
 except ValueError as error:
     print(error)
+
+print("\nVoid and self-closing elements:")
+
+void_html = """<br>
+<br/>
+<hr>
+<hr/>
+<img src="photo.png"/>
+<meta charset="UTF-8">
+<link href="style.css">
+<input type="text">
+"""
+
+for token in tokenize(void_html):
+    print(token)

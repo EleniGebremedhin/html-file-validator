@@ -1,5 +1,7 @@
 
 import sys
+from tokenizer import tokenize
+from validator import validate
 
 
 def main():
@@ -13,10 +15,13 @@ def main():
         with open(file_path, "r", encoding="utf-8") as file:
             source = file.read()
 
-        print("File read successfully")
+        tokens = tokenize(source)
+        validate(tokens)
 
-    except (OSError, UnicodeDecodeError) as error:
-        print(f"Error reading file: {error}")
+        print("Valid HTML under the assignment rules")
+
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        print(error)
 
 
 if __name__ == "__main__":

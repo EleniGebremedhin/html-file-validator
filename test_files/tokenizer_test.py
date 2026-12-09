@@ -47,3 +47,30 @@ try:
     tokenize("<!-- This comment is not closed")
 except ValueError as error:
     print(error)
+
+print("\nEmpty markup:")
+try:
+    tokenize("<>")
+except ValueError as error:
+    print(error)
+
+
+print("\nInvalid opening tag:")
+try:
+    tokenize("<123>")
+except ValueError as error:
+    print(error)
+
+
+print("\nInvalid closing tag:")
+try:
+    tokenize("</123>")
+except ValueError as error:
+    print(error)
+
+
+print("\nUnfinished tag:")
+try:
+    tokenize("<p")
+except ValueError as error:
+    print(error)

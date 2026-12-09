@@ -1,3 +1,4 @@
+
 def validate_attributes(content, line):
     position = 0
 
@@ -10,7 +11,9 @@ def validate_attributes(content, line):
 
         start = position
 
-        while position < len(content) and (content[position].isalnum() or content[position] in "-_:"):
+        while position < len(content) and (
+            content[position].isalnum() or content[position] in "-_:"
+        ):
             position += 1
 
         if start == position or not content[start].isalpha():
@@ -27,8 +30,8 @@ def validate_attributes(content, line):
         while position < len(content) and content[position].isspace():
             position += 1
 
-        if position >= len(content) or content[position] not in  "\"'":
-            raise ValueError(f"line {line}: Attribute value must be quoted")
+        if position >= len(content) or content[position] not in "\"'":
+            raise ValueError(f"Line {line}: Attribute value must be quoted")
 
         quote = content[position]
         position += 1
@@ -40,6 +43,10 @@ def validate_attributes(content, line):
             raise ValueError(f"Line {line}: Unfinished attribute value")
 
         position += 1
+
+        if position < len(content) and not content[position].isspace():
+            raise ValueError(f"Line {line}: Attributes must be separated by whitespace")
+
 
 def tokenize(source):
     tokens = []

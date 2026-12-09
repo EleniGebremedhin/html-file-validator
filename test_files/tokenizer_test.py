@@ -89,3 +89,13 @@ void_html = """<br>
 
 for token in tokenize(void_html):
     print(token)
+
+print("\nAttributes without whitespace:")
+
+invalid_html = '<p title="Hello"class="intro">Welcome</p>'
+
+try:
+    tokenize(invalid_html)
+    print("Test failed: Invalid attributes were accepted")
+except ValueError as error:
+    print(error)

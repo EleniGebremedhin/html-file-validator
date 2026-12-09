@@ -88,3 +88,67 @@ for name, html in extra_tests:
         print("Valid HTML under the assignment rules")
     except ValueError as error:
         print(error)
+
+    void_tests = [
+    ("All void elements", '''<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="style.css">
+</head>
+<body>
+    <img src="photo.png">
+    <br>
+    <hr/>
+    <input type="text">
+</body>
+</html>'''),
+
+    ("Self-closing paragraph", '<!DOCTYPE html><html><head></head><body><p/></body></html>')
+]
+
+for name, html in void_tests:
+    print(f"\n{name}:")
+
+    try:
+        validate(tokenize(html))
+        print("Valid HTML under the assignment rules")
+    except ValueError as error:
+        print(error)
+
+structure_tests = [
+    ("Comments and whitespace around root", '''
+<!-- Before DOCTYPE -->
+<!DOCTYPE html>
+<!-- Before html -->
+<html>
+<head></head>
+<body></body>
+</html>
+<!-- After html -->
+'''),
+
+    ("Comment between head and body", '''<!DOCTYPE html>
+<html>
+<head></head>
+<!-- Between head and body -->
+<body></body>
+</html>'''),
+
+    ("Text directly inside body", '<!DOCTYPE html><html><head></head><body>Hello World</body></html>'),
+
+    ("Text directly inside head", '<!DOCTYPE html><html><head>Hello</head><body></body></html>'),
+
+    ("Text directly inside html", '<!DOCTYPE html><html>Hello<head></head><body></body></html>'),
+
+    ("Multiple html roots", '<!DOCTYPE html><html><head></head><body></body></html><html><head></head><body></body></html>')
+]
+
+for name, html in structure_tests:
+    print(f"\n{name}:")
+
+    try:
+        validate(tokenize(html))
+        print("Valid HTML under the assignment rules")
+    except ValueError as error:
+        print(error)

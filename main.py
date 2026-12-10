@@ -9,6 +9,9 @@ def main():
         return
 
     file_path = sys.argv[1]
+    if not file_path.lower().endswith(".html"):
+      print("Error: Please provide an .html file")
+      return
 
     try:
         with open(file_path, "r", encoding="utf-8") as file:

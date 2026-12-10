@@ -60,7 +60,14 @@ test_cases = [
 
     ("Duplicate DOCTYPE", '<!DOCTYPE html><!DOCTYPE html><html><head></head><body></body></html>'),
 
-    ("Unclosed paragraph", '<!DOCTYPE html><html><head></head><body><p>Hello</body></html>')
+    ("Unclosed paragraph", '<!DOCTYPE html><html><head></head><body><p>Hello</body></html>'),
+
+    ("Multiline unclosed paragraph", '''<!DOCTYPE html>
+<html>
+<head></head>
+<body>
+<p>Hello
+''')
 ]
 
 for name, html in test_cases:
@@ -89,7 +96,7 @@ for name, html in extra_tests:
     except ValueError as error:
         print(error)
 
-    void_tests = [
+void_tests = [
     ("All void elements", '''<!DOCTYPE html>
 <html>
 <head>
